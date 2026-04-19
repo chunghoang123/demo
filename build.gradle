@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    junitVersion = '5.13.2'
+}
+
+sourceCompatibility = '21'
+targetCompatibility = '21'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    // --- Spring Framework & MVC ---
+    implementation 'org.springframework:spring-webmvc:6.1.5'
+
+    // --- View Engine (Thymeleaf) ---
+    implementation 'org.thymeleaf:thymeleaf-spring6:3.1.2.RELEASE'
+    implementation 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:3.3.0'
+
+    // --- Validation (Kiểm tra dữ liệu form) ---
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+
+    // --- Lombok (Giúp code Model ngắn gọn) ---
+    compileOnly 'org.projectlombok:lombok:1.18.30'
+    annotationProcessor 'org.projectlombok:lombok:1.18.30'
+
+    // --- Jakarta Servlet API (Bắt buộc cho Web) ---
+    // Lưu ý: Dùng bản 6.x để khớp với Spring 6
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.1.0'
+
+    // --- File & IO Utilities ---
+    // Chúng ta dùng thư viện này để xử lý tên file, path dễ dàng hơn
+    implementation 'commons-io:commons-io:2.15.1'
+    
+    // --- File Upload Support ---
+    // Cung cap CommonsMultipartResolver de x lý file upload
+    implementation 'commons-fileupload:commons-fileupload:1.5'
+
+    // --- Unit Testing ---
+    testImplementation("org.junit.jupiter:junit-jupiter-api:${junitVersion}")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:${junitVersion}")
+}
+
+test {
+    useJUnitPlatform()
+}

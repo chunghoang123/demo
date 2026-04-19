@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật thiết bị</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h4 class="mb-0" th:text="${gadget.id == null ? 'THÊM THIẾT BỊ' : 'SỬA THIẾT BỊ'}"></h4>
+        </div>
+        <div class="card-body p-4">
+            <form th:action="@{/gadgets/save}" th:object="${gadget}" method="post" enctype="multipart/form-data">
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tên thiết bị</label>
+                    <input type="text" th:field="*{productName}" class="form-control"
+                           th:classappend="${#fields.hasErrors('productName')} ? 'is-invalid'">
+
+                    <div class="invalid-feedback">
+                        <th:block th:if="${#fields.hasErrors('productName')}">
+                            <span th:each="err : ${#fields.errors('productName')}"
+                                  th:if="${err.contains('trống')}" th:text="${err}"></span>
+
+                            <span th:if="${!#strings.contains(#fields.errors('productName')[0], 'trống')}"
+                                  th:text="${#fields.errors('productName')[0]}"></span>
+                        </th:block>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Hãng sản xuất</label>
+                    <input type="text" th:field="*{brand}" class="form-control"
+                           th:classappend="${#fields.hasErrors('brand')} ? 'is-invalid'">
+
+                    <div class="invalid-feedback">
+                        <th:block th:if="${#fields.hasErrors('brand')}">
+                            <span th:each="err : ${#fields.errors('brand')}"
+                                  th:if="${err.contains('trống')}" th:text="${err}"></span>
+
+                            <span th:if="${!#strings.contains(#fields.errors('brand')[0], 'trống')}"
+                                  th:text="${#fields.errors('brand')[0]}"></span>
+                        </th:block>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số lượng tồn kho</label>
+                    <input type="number" th:field="*{stockQuantity}" class="form-control"
+                           th:classappend="${#fields.hasErrors('stockQuantity')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('stockQuantity')}"
+                         th:text="${#fields.errors('stockQuantity')[0]}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tải lên ảnh mới</label>
+                    <input type="file" name="imageFile" class="form-control" accept="image/png, image/jpeg">
+                    <small class="text-muted italic">Định dạng hỗ trợ: .jpg, .png</small>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary shadow-sm">Lưu thông tin</button>
+                    <a th:href="@{/gadgets}" class="btn btn-outline-secondary">Quay lại danh sách</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
